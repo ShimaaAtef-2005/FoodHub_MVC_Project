@@ -48,3 +48,29 @@
 {
     <partial name="_ReviewItem" model="rv" />
 }
+
+<h4 class="mt-4">Write a review</h4>
+<form asp-area="" asp-controller="Reviews" asp-action="Create" method="post" class="row g-2 mb-4" style="max-width:640px">
+    <input type="hidden" name="RestaurantId" value="@Model.Id" />
+    <div class="col-md-8">
+        <label class="form-label" for="CustomerName">Your name</label>
+        <input id="CustomerName" name="CustomerName" class="form-control" maxlength="60" required />
+    </div>
+    <div class="col-md-4">
+        <label class="form-label" for="Rating">Rating</label>
+        <select id="Rating" name="Rating" class="form-select" required>
+            <option value="5">⭐⭐⭐⭐⭐ (5)</option>
+            <option value="4">⭐⭐⭐⭐ (4)</option>
+            <option value="3">⭐⭐⭐ (3)</option>
+            <option value="2">⭐⭐ (2)</option>
+            <option value="1">⭐ (1)</option>
+        </select>
+    </div>
+    <div class="col-12">
+        <label class="form-label" for="Comment">Comment</label>
+        <textarea id="Comment" name="Comment" class="form-control" rows="3" maxlength="500"></textarea>
+    </div>
+    <div class="col-12">
+        <button type="submit" class="btn btn-brand">Submit review</button>
+    </div>
+</form>
